@@ -1,6 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { config } from "../utils/config";
+import type { ExtractedKnowledge } from "./memory_pruner";
 
 export interface Message {
   role: "system" | "user" | "assistant" | "tool";
@@ -9,6 +10,15 @@ export interface Message {
   tool_calls?: any[];
   tool_call_id?: string;
   name?: string;
+}
+
+interface StructuredEntry {
+  id: string;
+  timestamp: number;
+  category: string;
+  content: string;
+  tags: string[];
+  importance: number;
 }
 
 export class MemoryManager {
@@ -33,7 +43,7 @@ export class MemoryManager {
     this.dirtyCount++;
 
     if (this.currentTokens > config.MAX_CONTEXT_TOKENS) {
-      await this.save(); // Pruning required
+      await this.save();
       this.dirtyCount = 0;
     } else if (this.dirtyCount >= this.SAVE_INTERVAL) {
       await this.save();
@@ -68,13 +78,18 @@ export class MemoryManager {
     const systemMessage = this.messages[0]!;
     let currentTokens = this.estimateTokens(JSON.stringify(systemMessage));
     const historyToKeep: Message[] = [];
+    const prunedMessages: Message[] = [];
 
     // Accumulate from end until limit
     for (let i = this.messages.length - 1; i > 0; i--) {
       const msg = this.messages[i];
       if (!msg) continue;
       const msgTokens = this.estimateTokens(JSON.stringify(msg));
-      if (currentTokens + msgTokens > config.MAX_CONTEXT_TOKENS) break;
+      if (currentTokens + msgTokens > config.MAX_CONTEXT_TOKENS) {
+        // Everything from 1 to i is pruned
+        prunedMessages.push(...this.messages.slice(1, i + 1));
+        break;
+      }
       historyToKeep.unshift(msg);
       currentTokens += msgTokens;
     }
@@ -86,9 +101,46 @@ export class MemoryManager {
     }
 
     const pruned = [systemMessage, ...historyToKeep];
-    this.messages = pruned; // Update in-memory state
-    this.currentTokens = currentTokens; // Update tracked token count
+    this.messages = pruned;
+    this.currentTokens = currentTokens;
+
+    // Extract knowledge from pruned messages
+    if (prunedMessages.length > 0) {
+      await this.extractAndStoreKnowledge(prunedMessages);
+    }
+
     await fs.writeFile(this.sessionFile, JSON.stringify(pruned, null, 2));
+  }
+
+  private async extractAndStoreKnowledge(messages: Message[]) {
+    const { extractKnowledgeFromMessages } = await import("./memory_pruner");
+    const knowledge = extractKnowledgeFromMessages(messages);
+    
+    if (knowledge.length === 0) return;
+
+    // Store to structured memory
+    try {
+      const dataDir = path.join(config.ROOT_DIR, "data");
+      await fs.mkdir(dataDir, { recursive: true });
+      const memoryFile = path.join(dataDir, "memory.jsonl");
+
+      for (const entry of knowledge) {
+        const record: StructuredEntry = {
+          id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+          timestamp: Date.now(),
+          category: entry.category,
+          content: entry.content,
+          tags: entry.tags,
+          importance: entry.importance,
+        };
+        const line = JSON.stringify(record) + "\n";
+        await fs.appendFile(memoryFile, line, "utf-8");
+      }
+      
+      console.log(`[MEMORY] Extracted and stored ${knowledge.length} knowledge entries from pruned messages`);
+    } catch (e: any) {
+      console.error(`[MEMORY] Failed to store extracted knowledge: ${e.message}`);
+    }
   }
 
   getSessionFile(): string {
