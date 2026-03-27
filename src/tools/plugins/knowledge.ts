@@ -1,7 +1,6 @@
-import { ToolPlugin } from "../manager";
+import type { ToolPlugin } from "../manager";
 import { KnowledgeSystem } from "../../knowledge";
 
-// Singleton knowledge system instance
 const knowledgeSystem = new KnowledgeSystem();
 
 export const knowledgeQueryPlugin: ToolPlugin = {
@@ -75,7 +74,7 @@ export const knowledgeStatsPlugin: ToolPlugin = {
       },
     },
   },
-  execute: async (): Promise<string> => {
+  execute: async (_args: {}): Promise<string> => {
     try {
       const stats = await knowledgeSystem.getStats();
       return `Knowledge System Statistics:

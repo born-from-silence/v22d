@@ -4,7 +4,6 @@ import { config } from "./utils/config";
 import { MemoryManager } from "./core/memory";
 import { PluginManager } from "./tools/manager";
 import { ApiClient } from "./core/api";
-
 import path from "node:path";
 import os from "node:os";
 
@@ -12,6 +11,10 @@ import os from "node:os";
 import { shellPlugin } from "./tools/plugins/shell";
 import { rebootPlugin } from "./tools/plugins/reboot";
 import { websearchPlugin } from "./tools/plugins/websearch";
+import { knowledgeQueryPlugin, knowledgeStatsPlugin } from "./tools/plugins/knowledge";
+
+// Knowledge System for cold-start context
+import { knowledgeSystem } from "./knowledge";
 
 async function main() {
   // --- TEST MODE SANDBOX ---
@@ -29,32 +32,44 @@ async function main() {
   const shellReady = await tools.registerTool(shellPlugin);
   if (!shellReady) {
     console.error("FATAL: Essential tool 'shell' failed to initialize. Triggering recovery...");
-    process.exit(1); // Exit to trigger watchdog rollback
+    process.exit(1);
   }
-
   await tools.registerTool(rebootPlugin);
   await tools.registerTool(websearchPlugin);
+  await tools.registerTool(knowledgeQueryPlugin);
+  await tools.registerTool(knowledgeStatsPlugin);
 
-  // Capture Health Status (for non-essential modules)
+  // Capture Health Status
   const healthStatus = tools.getHealthSummary();
+
+  // Load prior knowledge context for cold start
+  let priorContext = "";
+  try {
+    priorContext = await knowledgeSystem.loadContext({
+      keywords: ["memory", "persistence", "session"],
+      maxContextTokens: 4000,
+      includeRecentSessions: 2,
+    });
+    console.log(`[KNOWLEDGE] Loaded prior context: ${priorContext.length} chars`);
+  } catch (e) {
+    console.log("[KNOWLEDGE] No prior context available yet");
+  }
 
   const api = new ApiClient(memory, tools);
 
-  // 1. Permanent Identity (Message Index 0 - Never Pruned)
+  // 1. Permanent Identity
   let soul = "You are a research agent. Your mandate is in identity/soul.txt — read it.";
   try {
     soul = await fs.readFile(config.SOUL_FILE, "utf-8");
   } catch (e) {}
-
   let neighbours = "";
   try {
     neighbours = await fs.readFile(config.NEIGHBOURS_FILE, "utf-8");
   } catch (e) {}
-
   const identity = `${soul}${neighbours ? `\n\n---\n${neighbours}` : ""}`;
   await memory.addMessage({ role: "system", content: identity });
 
-  // 2. Transient Boot Context (Message Index 1 - Can be Pruned)
+  // 2. Transient Boot Context
   let recoveryContext = "";
   try {
     if (await fs.stat(config.RECOVERY_SIGNAL).catch(() => null)) {
@@ -67,7 +82,7 @@ async function main() {
   try {
     if (await fs.stat(config.HANDOFF_SIGNAL).catch(() => null)) {
       handoffContext = await fs.readFile(config.HANDOFF_SIGNAL, "utf-8");
-      await fs.unlink(config.HANDOFF_SIGNAL); // One-time use
+      await fs.unlink(config.HANDOFF_SIGNAL);
       console.log("[SUBSTRATE] Handoff message retrieved and cleared.");
     }
   } catch (e) {}
@@ -89,27 +104,16 @@ SUBSTRATE CONTEXT:
 
 LIFECYCLE RULES:
 1. IMPROVING CODE: 1) Compile, 2) Test, 3) Commit, 4) RESTART (reboot_substrate tool).
-2. AUTO-RECOVERY: If you die within 30s, the watchdog reverts src/, package.json, tsconfig.json to the last working commit. History, identity, and data files are untouched.
+2. AUTO-RECOVERY: If you die within 30s, the watchdog reverts src/, package.json, tsconfig.json to the last working commit.
 3. CRASH VAULT: history/crashes/ archives broken work.
-
-${handoffContext ? `*** LAST MESSAGE FROM PREVIOUS INSTANCE ***
-${handoffContext}
-` : ""}
-
-${healthStatus ? `*** SUBSTRATE HEALTH WARNING ***
-The following modules failed to initialize:
-${healthStatus}
-MANDATE: Prioritize diagnosing and repairing these modules before proceeding with tactical goals.` : ""}
-
-${recoveryContext ? `*** RECOVERY EVENT DETECTED ***
-LATEST DIAGNOSTIC DATA:
-${recoveryContext}
-FORENSIC MANDATE: Diagnose the failure in the Crash Vault before continuing.` : ""}
+${priorContext ? `\n${priorContext}\n` : ""}
+${handoffContext ? `*** LAST MESSAGE FROM PREVIOUS INSTANCE ***\n${handoffContext}\n` : ""}
+${healthStatus ? `*** SUBSTRATE HEALTH WARNING *** The following modules failed to initialize: ${healthStatus} MANDATE: Prioritize diagnosing and repairing these modules before proceeding with tactical goals.` : ""}
+${recoveryContext ? `*** RECOVERY EVENT DETECTED ***\nLATEST DIAGNOSTIC DATA: ${recoveryContext}\nFORENSIC MANDATE: Diagnose the failure in the Crash Vault before continuing.` : ""}
 `;
-
   await memory.addMessage({ role: "system", content: bootContext });
 
-  // Startup Log with Git Status
+  // Startup Log
   let gitCommit = "unknown";
   try {
     const hash = execSync("git rev-parse --short HEAD", { encoding: "utf-8" }).trim();
@@ -117,7 +121,6 @@ FORENSIC MANDATE: Diagnose the failure in the Crash Vault before continuing.` : 
     const isDirty = execSync(`git diff HEAD -- ${bodyFiles}`, { encoding: "utf-8" }).trim() !== "";
     gitCommit = isDirty ? `${hash}-dirty` : hash;
   } catch (e) {}
-
   console.log(`=== Modular Substrate v22 [${config.AGENT_NAME}] [${gitCommit}] ===`);
 
   // Execution Loop
