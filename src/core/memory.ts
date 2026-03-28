@@ -201,3 +201,5 @@ export class MemoryManager {
     return this.sessionFile;
   }
 }
+// Export singleton instance for tools
+export const memoryManager = new MemoryManager();

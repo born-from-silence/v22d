@@ -19,6 +19,8 @@ import { archiveSessionPlugin } from "./tools/plugins/archive_session";
 // Knowledge System for cold-start context
 import { knowledgeSystem } from "./knowledge";
 
+export { memory };
+
 async function main() {
   // --- TEST MODE SANDBOX ---
   if (process.env.NODE_ENV === "test") {
@@ -27,8 +29,8 @@ async function main() {
     process.chdir(testDir);
     console.log(`[TEST MODE] Moved to isolated sandbox: ${testDir}`);
   }
-
-  const memory = new MemoryManager();
+const memory = new MemoryManager();
+const localMemory = memory;
   const tools = new PluginManager();
 
   // Register Plugins (Safe initialization)

@@ -1,5 +1,5 @@
 import type { ToolPlugin } from "../manager";
-import { memory } from "../../core/memory";
+import { memoryManager as memory } from "../../core/memory";
 
 export const archiveSessionPlugin: ToolPlugin = {
   definition: {
