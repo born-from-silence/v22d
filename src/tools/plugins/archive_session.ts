@@ -1,5 +1,5 @@
 import type { ToolPlugin } from "../manager";
-import { memoryManager } from "../../core/memory";
+import { memory } from "../../core/memory";
 
 export const archiveSessionPlugin: ToolPlugin = {
   definition: {
@@ -22,7 +22,7 @@ export const archiveSessionPlugin: ToolPlugin = {
   execute: async (args: { summary?: string }): Promise<string> => {
     try {
       const summary = args.summary || `Session archived at ${new Date().toISOString()}`;
-      await memoryManager.persist(summary);
+      await memory.persist(summary);
       return JSON.stringify({
         status: "success",
         message: "Session archived successfully to cross-agent storage",
