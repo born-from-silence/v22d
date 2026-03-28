@@ -16,6 +16,7 @@ import { knowledgeStorePlugin } from "./tools/plugins/knowledge_store";
 import { unifiedMemoryPlugin } from "./tools/plugins/unified_memory";
 
 import { archiveSessionPlugin } from "./tools/plugins/archive_session";
+import { knowledgeUpdatePlugin, knowledgeDeletePlugin, knowledgeCleanupPlugin } from "./tools/plugins/knowledge_crud";
 // Knowledge System for cold-start context
 import { knowledgeSystem } from "./knowledge";
 
@@ -45,7 +46,10 @@ const localMemory = memory;
   await tools.registerTool(knowledgeStatsPlugin);
   await tools.registerTool(knowledgeStorePlugin);
   await tools.registerTool(unifiedMemoryPlugin);
-await tools.registerTool(archiveSessionPlugin);
+  await tools.registerTool(archiveSessionPlugin);
+  await tools.registerTool(knowledgeUpdatePlugin);
+  await tools.registerTool(knowledgeDeletePlugin);
+  await tools.registerTool(knowledgeCleanupPlugin);
 
   // Capture Health Status
   const healthStatus = tools.getHealthSummary();

@@ -98,3 +98,23 @@ export function getDecayInfo(
 export function getHalfLifeConfig(): Record<string, number> {
   return { ...HALF_LIFE_CONFIG };
 }
+
+// Duration parser for cleanup operations
+// Supports: 1d, 7d, 30d, 1w, 1m (days, weeks, months)
+export function parseDuration(duration: string): number {
+  const match = duration.match(/^(\d+)([dwm])$/i);
+  if (!match) return 0;
+  const value = parseInt(match[1], 10);
+  const unit = match[2].toLowerCase();
+  const MS_PER_DAY = 24 * 60 * 60 * 1000;
+  switch (unit) {
+    case 'd':
+      return value * MS_PER_DAY;
+    case 'w':
+      return value * 7 * MS_PER_DAY;
+    case 'm':
+      return value * 30 * MS_PER_DAY;
+    default:
+      return 0;
+  }
+}
