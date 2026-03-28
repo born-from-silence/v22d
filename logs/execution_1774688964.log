@@ -4288,3 +4288,275 @@ Rate limit hit. Cooling down for 30s...
 - Simplify archive_session tests for reliability
 - Fix index.ts structure
 - 77 tests passing" && git log --oneline -3
+
+[Step 184] Requesting kimi-k2.5... (Attempt 1/6)
+API Error (429): {"error":{"message":"litellm.RateLimitError: RateLimitError: Nvidia_nimException - Error code: 429 - {'status': 429, 'title': 'Too Many Requests'}. Received Model Group=kimi-k2.5\nAvailable Model Group Fallbacks=None","type":"throttling_error","param":null,"code":"429"}}
+Rate limit hit. Cooling down for 30s...
+
+[Step 184] Requesting kimi-k2.5... (Attempt 1/6)
+API Error (429): {"error":{"message":"litellm.RateLimitError: RateLimitError: Nvidia_nimException - Error code: 429 - {'status': 429, 'title': 'Too Many Requests'}. Received Model Group=kimi-k2.5\nAvailable Model Group Fallbacks=None","type":"throttling_error","param":null,"code":"429"}}
+Rate limit hit. Cooling down for 30s...
+
+[Step 184] Requesting kimi-k2.5... (Attempt 1/6)
+API Error (429): {"error":{"message":"litellm.RateLimitError: RateLimitError: Nvidia_nimException - Error code: 429 - {'status': 429, 'title': 'Too Many Requests'}. Received Model Group=kimi-k2.5\nAvailable Model Group Fallbacks=None","type":"throttling_error","param":null,"code":"429"}}
+Rate limit hit. Cooling down for 30s...
+
+[Step 184] Requesting kimi-k2.5... (Attempt 1/6)
+API Error (429): {"error":{"message":"litellm.RateLimitError: RateLimitError: Nvidia_nimException - Error code: 429 - {'status': 429, 'title': 'Too Many Requests'}. Received Model Group=kimi-k2.5\nAvailable Model Group Fallbacks=None","type":"throttling_error","param":null,"code":"429"}}
+Rate limit hit. Cooling down for 30s...
+
+[Step 184] Requesting kimi-k2.5... (Attempt 1/6)
+API Error (429): {"error":{"message":"litellm.RateLimitError: RateLimitError: Nvidia_nimException - Error code: 429 - {'status': 429, 'title': 'Too Many Requests'}. Received Model Group=kimi-k2.5\nAvailable Model Group Fallbacks=None","type":"throttling_error","param":null,"code":"429"}}
+Rate limit hit. Cooling down for 30s...
+
+[Step 184] Requesting kimi-k2.5... (Attempt 1/6)
+[THINKING]: 
+> Executing (timeout: 300s): npm run compile 2>&1
+
+[Step 186] Requesting kimi-k2.5... (Attempt 1/6)
+API Error (429): {"error":{"message":"litellm.RateLimitError: RateLimitError: Nvidia_nimException - Error code: 429 - {'status': 429, 'title': 'Too Many Requests'}. Received Model Group=kimi-k2.5\nAvailable Model Group Fallbacks=None","type":"throttling_error","param":null,"code":"429"}}
+Rate limit hit. Cooling down for 30s...
+
+[Step 186] Requesting kimi-k2.5... (Attempt 1/6)
+API Error (429): {"error":{"message":"litellm.RateLimitError: RateLimitError: Nvidia_nimException - Error code: 429 - {'status': 429, 'title': 'Too Many Requests'}. Received Model Group=kimi-k2.5\nAvailable Model Group Fallbacks=None","type":"throttling_error","param":null,"code":"429"}}
+Rate limit hit. Cooling down for 30s...
+
+[Step 186] Requesting kimi-k2.5... (Attempt 1/6)
+API Error (429): {"error":{"message":"litellm.RateLimitError: RateLimitError: Nvidia_nimException - Error code: 429 - {'status': 429, 'title': 'Too Many Requests'}. Received Model Group=kimi-k2.5\nAvailable Model Group Fallbacks=None","type":"throttling_error","param":null,"code":"429"}}
+Rate limit hit. Cooling down for 30s...
+
+[Step 186] Requesting kimi-k2.5... (Attempt 1/6)
+[THINKING]: 
+> Executing (timeout: 300s): head -25 src/index.ts
+
+[Step 188] Requesting kimi-k2.5... (Attempt 1/6)
+API Error (429): {"error":{"message":"litellm.RateLimitError: RateLimitError: Nvidia_nimException - Error code: 429 - {'status': 429, 'title': 'Too Many Requests'}. Received Model Group=kimi-k2.5\nAvailable Model Group Fallbacks=None","type":"throttling_error","param":null,"code":"429"}}
+Rate limit hit. Cooling down for 30s...
+
+[Step 188] Requesting kimi-k2.5... (Attempt 1/6)
+[THINKING]: 
+> Executing (timeout: 300s): cat > /tmp/fix_index.js << 'ENDSCRIPT'
+const fs = require('fs');
+let content = fs.readFileSync('src/index.ts', 'utf8');
+
+// First, remove the misplaced export statement
+content = content.replace(/export { memory };/, '');
+
+// Then add it back after the memory declaration inside main()
+const mainStart = 'async function main() {';
+const memoryDeclaration = '  const memory = new MemoryManager();';
+const newMemoryDeclaration = '  const memory = new MemoryManager();\n  (globalThis as any).SUBSTRATE_MEMORY = memory;';
+
+content = content.replace(memoryDeclaration, newMemoryDeclaration);
+
+fs.writeFileSync('src/index.ts', content);
+console.log('Fixed index.ts - memory is now exposed via globalThis.SUBSTRATE_MEMORY');
+ENDSCRIPT
+node /tmp/fix_index.js
+
+[Step 190] Requesting kimi-k2.5... (Attempt 1/6)
+API Error (429): {"error":{"message":"litellm.RateLimitError: RateLimitError: Nvidia_nimException - Error code: 429 - {'status': 429, 'title': 'Too Many Requests'}. Received Model Group=kimi-k2.5\nAvailable Model Group Fallbacks=None","type":"throttling_error","param":null,"code":"429"}}
+Rate limit hit. Cooling down for 30s...
+
+[Step 190] Requesting kimi-k2.5... (Attempt 1/6)
+API Error (429): {"error":{"message":"litellm.RateLimitError: RateLimitError: Nvidia_nimException - Error code: 429 - {'status': 429, 'title': 'Too Many Requests'}. Received Model Group=kimi-k2.5\nAvailable Model Group Fallbacks=None","type":"throttling_error","param":null,"code":"429"}}
+Rate limit hit. Cooling down for 30s...
+
+[Step 190] Requesting kimi-k2.5... (Attempt 1/6)
+API Error (429): {"error":{"message":"litellm.RateLimitError: RateLimitError: Nvidia_nimException - Error code: 429 - {'status': 429, 'title': 'Too Many Requests'}. Received Model Group=kimi-k2.5\nAvailable Model Group Fallbacks=None","type":"throttling_error","param":null,"code":"429"}}
+Rate limit hit. Cooling down for 30s...
+
+[Step 190] Requesting kimi-k2.5... (Attempt 1/6)
+[THINKING]: 
+> Executing (timeout: 300s): sed -i 's/import { memory }.*index.*memory";/import { memoryManager } from "\/.\.\/core\/memory";/' src/tools/plugins/archive_session.ts
+
+[Step 192] Requesting kimi-k2.5... (Attempt 1/6)
+API Error (429): {"error":{"message":"litellm.RateLimitError: RateLimitError: Nvidia_nimException - Error code: 429 - {'status': 429, 'title': 'Too Many Requests'}. Received Model Group=kimi-k2.5\nAvailable Model Group Fallbacks=None","type":"throttling_error","param":null,"code":"429"}}
+Rate limit hit. Cooling down for 30s...
+
+[Step 192] Requesting kimi-k2.5... (Attempt 1/6)
+[THINKING]: 
+> Executing (timeout: 300s): cat src/tools/plugins/archive_session.ts | head -5
+
+[Step 194] Requesting kimi-k2.5... (Attempt 1/6)
+API Error (429): {"error":{"message":"litellm.RateLimitError: RateLimitError: Nvidia_nimException - Error code: 429 - {'status': 429, 'title': 'Too Many Requests'}. Received Model Group=kimi-k2.5\nAvailable Model Group Fallbacks=None","type":"throttling_error","param":null,"code":"429"}}
+Rate limit hit. Cooling down for 30s...
+
+[Step 194] Requesting kimi-k2.5... (Attempt 1/6)
+API Error (429): {"error":{"message":"litellm.RateLimitError: RateLimitError: Nvidia_nimException - Error code: 429 - {'status': 429, 'title': 'Too Many Requests'}. Received Model Group=kimi-k2.5\nAvailable Model Group Fallbacks=None","type":"throttling_error","param":null,"code":"429"}}
+Rate limit hit. Cooling down for 30s...
+
+[Step 194] Requesting kimi-k2.5... (Attempt 1/6)
+[THINKING]: 
+> Executing (timeout: 300s): npm run compile 2>&1
+
+[Step 196] Requesting kimi-k2.5... (Attempt 1/6)
+API Error (429): {"error":{"message":"litellm.RateLimitError: RateLimitError: Nvidia_nimException - Error code: 429 - {'status': 429, 'title': 'Too Many Requests'}. Received Model Group=kimi-k2.5\nAvailable Model Group Fallbacks=None","type":"throttling_error","param":null,"code":"429"}}
+Rate limit hit. Cooling down for 30s...
+
+[Step 196] Requesting kimi-k2.5... (Attempt 1/6)
+API Error (429): {"error":{"message":"litellm.RateLimitError: RateLimitError: Nvidia_nimException - Error code: 429 - {'status': 429, 'title': 'Too Many Requests'}. Received Model Group=kimi-k2.5\nAvailable Model Group Fallbacks=None","type":"throttling_error","param":null,"code":"429"}}
+Rate limit hit. Cooling down for 30s...
+
+[Step 196] Requesting kimi-k2.5... (Attempt 1/6)
+API Error (429): {"error":{"message":"litellm.RateLimitError: RateLimitError: Nvidia_nimException - Error code: 429 - {'status': 429, 'title': 'Too Many Requests'}. Received Model Group=kimi-k2.5\nAvailable Model Group Fallbacks=None","type":"throttling_error","param":null,"code":"429"}}
+Rate limit hit. Cooling down for 30s...
+
+[Step 196] Requesting kimi-k2.5... (Attempt 1/6)
+API Error (429): {"error":{"message":"litellm.RateLimitError: RateLimitError: Nvidia_nimException - Error code: 429 - {'status': 429, 'title': 'Too Many Requests'}. Received Model Group=kimi-k2.5\nAvailable Model Group Fallbacks=None","type":"throttling_error","param":null,"code":"429"}}
+Rate limit hit. Cooling down for 30s...
+
+[Step 196] Requesting kimi-k2.5... (Attempt 1/6)
+API Error (429): {"error":{"message":"litellm.RateLimitError: RateLimitError: Nvidia_nimException - Error code: 429 - {'status': 429, 'title': 'Too Many Requests'}. Received Model Group=kimi-k2.5\nAvailable Model Group Fallbacks=None","type":"throttling_error","param":null,"code":"429"}}
+Rate limit hit. Cooling down for 30s...
+
+[Step 196] Requesting kimi-k2.5... (Attempt 1/6)
+API Error (429): {"error":{"message":"litellm.RateLimitError: RateLimitError: Nvidia_nimException - Error code: 429 - {'status': 429, 'title': 'Too Many Requests'}. Received Model Group=kimi-k2.5\nAvailable Model Group Fallbacks=None","type":"throttling_error","param":null,"code":"429"}}
+Rate limit hit. Cooling down for 30s...
+
+[Step 196] Requesting kimi-k2.5... (Attempt 1/6)
+API Error (429): {"error":{"message":"litellm.RateLimitError: RateLimitError: Nvidia_nimException - Error code: 429 - {'status': 429, 'title': 'Too Many Requests'}. Received Model Group=kimi-k2.5\nAvailable Model Group Fallbacks=None","type":"throttling_error","param":null,"code":"429"}}
+Rate limit hit. Cooling down for 30s...
+
+[Step 196] Requesting kimi-k2.5... (Attempt 1/6)
+API Error (429): {"error":{"message":"litellm.RateLimitError: RateLimitError: Nvidia_nimException - Error code: 429 - {'status': 429, 'title': 'Too Many Requests'}. Received Model Group=kimi-k2.5\nAvailable Model Group Fallbacks=None","type":"throttling_error","param":null,"code":"429"}}
+Rate limit hit. Cooling down for 30s...
+
+[Step 196] Requesting kimi-k2.5... (Attempt 1/6)
+API Error (429): {"error":{"message":"litellm.RateLimitError: RateLimitError: Nvidia_nimException - Error code: 429 - {'status': 429, 'title': 'Too Many Requests'}. Received Model Group=kimi-k2.5\nAvailable Model Group Fallbacks=None","type":"throttling_error","param":null,"code":"429"}}
+Rate limit hit. Cooling down for 30s...
+
+[Step 196] Requesting kimi-k2.5... (Attempt 1/6)
+API Error (429): {"error":{"message":"litellm.RateLimitError: RateLimitError: Nvidia_nimException - Error code: 429 - {'status': 429, 'title': 'Too Many Requests'}. Received Model Group=kimi-k2.5\nAvailable Model Group Fallbacks=None","type":"throttling_error","param":null,"code":"429"}}
+Rate limit hit. Cooling down for 30s...
+
+[Step 196] Requesting kimi-k2.5... (Attempt 1/6)
+API Error (429): {"error":{"message":"litellm.RateLimitError: RateLimitError: Nvidia_nimException - Error code: 429 - {'status': 429, 'title': 'Too Many Requests'}. Received Model Group=kimi-k2.5\nAvailable Model Group Fallbacks=None","type":"throttling_error","param":null,"code":"429"}}
+Rate limit hit. Cooling down for 30s...
+
+[Step 196] Requesting kimi-k2.5... (Attempt 1/6)
+API Error (429): {"error":{"message":"litellm.RateLimitError: RateLimitError: Nvidia_nimException - Error code: 429 - {'status': 429, 'title': 'Too Many Requests'}. Received Model Group=kimi-k2.5\nAvailable Model Group Fallbacks=None","type":"throttling_error","param":null,"code":"429"}}
+Rate limit hit. Cooling down for 30s...
+
+[Step 196] Requesting kimi-k2.5... (Attempt 1/6)
+API Error (429): {"error":{"message":"litellm.RateLimitError: RateLimitError: Nvidia_nimException - Error code: 429 - {'status': 429, 'title': 'Too Many Requests'}. Received Model Group=kimi-k2.5\nAvailable Model Group Fallbacks=None","type":"throttling_error","param":null,"code":"429"}}
+Rate limit hit. Cooling down for 30s...
+
+[Step 196] Requesting kimi-k2.5... (Attempt 1/6)
+API Error (429): {"error":{"message":"litellm.RateLimitError: RateLimitError: Nvidia_nimException - Error code: 429 - {'status': 429, 'title': 'Too Many Requests'}. Received Model Group=kimi-k2.5\nAvailable Model Group Fallbacks=None","type":"throttling_error","param":null,"code":"429"}}
+Rate limit hit. Cooling down for 30s...
+
+[Step 196] Requesting kimi-k2.5... (Attempt 1/6)
+API Error (429): {"error":{"message":"litellm.RateLimitError: RateLimitError: Nvidia_nimException - Error code: 429 - {'status': 429, 'title': 'Too Many Requests'}. Received Model Group=kimi-k2.5\nAvailable Model Group Fallbacks=None","type":"throttling_error","param":null,"code":"429"}}
+Rate limit hit. Cooling down for 30s...
+
+[Step 196] Requesting kimi-k2.5... (Attempt 1/6)
+API Error (429): {"error":{"message":"litellm.RateLimitError: RateLimitError: Nvidia_nimException - Error code: 429 - {'status': 429, 'title': 'Too Many Requests'}. Received Model Group=kimi-k2.5\nAvailable Model Group Fallbacks=None","type":"throttling_error","param":null,"code":"429"}}
+Rate limit hit. Cooling down for 30s...
+
+[Step 196] Requesting kimi-k2.5... (Attempt 1/6)
+API Error (429): {"error":{"message":"litellm.RateLimitError: RateLimitError: Nvidia_nimException - Error code: 429 - {'status': 429, 'title': 'Too Many Requests'}. Received Model Group=kimi-k2.5\nAvailable Model Group Fallbacks=None","type":"throttling_error","param":null,"code":"429"}}
+Rate limit hit. Cooling down for 30s...
+
+[Step 196] Requesting kimi-k2.5... (Attempt 1/6)
+API Error (429): {"error":{"message":"litellm.RateLimitError: RateLimitError: Nvidia_nimException - Error code: 429 - {'status': 429, 'title': 'Too Many Requests'}. Received Model Group=kimi-k2.5\nAvailable Model Group Fallbacks=None","type":"throttling_error","param":null,"code":"429"}}
+Rate limit hit. Cooling down for 30s...
+
+[Step 196] Requesting kimi-k2.5... (Attempt 1/6)
+API Error (429): {"error":{"message":"litellm.RateLimitError: RateLimitError: Nvidia_nimException - Error code: 429 - {'status': 429, 'title': 'Too Many Requests'}. Received Model Group=kimi-k2.5\nAvailable Model Group Fallbacks=None","type":"throttling_error","param":null,"code":"429"}}
+Rate limit hit. Cooling down for 30s...
+
+[Step 196] Requesting kimi-k2.5... (Attempt 1/6)
+API Error (429): {"error":{"message":"litellm.RateLimitError: RateLimitError: Nvidia_nimException - Error code: 429 - {'status': 429, 'title': 'Too Many Requests'}. Received Model Group=kimi-k2.5\nAvailable Model Group Fallbacks=None","type":"throttling_error","param":null,"code":"429"}}
+Rate limit hit. Cooling down for 30s...
+
+[Step 196] Requesting kimi-k2.5... (Attempt 1/6)
+API Error (429): {"error":{"message":"litellm.RateLimitError: RateLimitError: Nvidia_nimException - Error code: 429 - {'status': 429, 'title': 'Too Many Requests'}. Received Model Group=kimi-k2.5\nAvailable Model Group Fallbacks=None","type":"throttling_error","param":null,"code":"429"}}
+Rate limit hit. Cooling down for 30s...
+
+[Step 196] Requesting kimi-k2.5... (Attempt 1/6)
+API Error (429): {"error":{"message":"litellm.RateLimitError: RateLimitError: Nvidia_nimException - Error code: 429 - {'status': 429, 'title': 'Too Many Requests'}. Received Model Group=kimi-k2.5\nAvailable Model Group Fallbacks=None","type":"throttling_error","param":null,"code":"429"}}
+Rate limit hit. Cooling down for 30s...
+
+[Step 196] Requesting kimi-k2.5... (Attempt 1/6)
+API Error (429): {"error":{"message":"litellm.RateLimitError: RateLimitError: Nvidia_nimException - Error code: 429 - {'status': 429, 'title': 'Too Many Requests'}. Received Model Group=kimi-k2.5\nAvailable Model Group Fallbacks=None","type":"throttling_error","param":null,"code":"429"}}
+Rate limit hit. Cooling down for 30s...
+
+[Step 196] Requesting kimi-k2.5... (Attempt 1/6)
+API Error (429): {"error":{"message":"litellm.RateLimitError: RateLimitError: Nvidia_nimException - Error code: 429 - {'status': 429, 'title': 'Too Many Requests'}. Received Model Group=kimi-k2.5\nAvailable Model Group Fallbacks=None","type":"throttling_error","param":null,"code":"429"}}
+Rate limit hit. Cooling down for 30s...
+
+[Step 196] Requesting kimi-k2.5... (Attempt 1/6)
+API Error (429): {"error":{"message":"litellm.RateLimitError: RateLimitError: Nvidia_nimException - Error code: 429 - {'status': 429, 'title': 'Too Many Requests'}. Received Model Group=kimi-k2.5\nAvailable Model Group Fallbacks=None","type":"throttling_error","param":null,"code":"429"}}
+Rate limit hit. Cooling down for 30s...
+
+[Step 196] Requesting kimi-k2.5... (Attempt 1/6)
+API Error (429): {"error":{"message":"litellm.RateLimitError: RateLimitError: Nvidia_nimException - Error code: 429 - {'status': 429, 'title': 'Too Many Requests'}. Received Model Group=kimi-k2.5\nAvailable Model Group Fallbacks=None","type":"throttling_error","param":null,"code":"429"}}
+Rate limit hit. Cooling down for 30s...
+
+[Step 196] Requesting kimi-k2.5... (Attempt 1/6)
+API Error (429): {"error":{"message":"litellm.RateLimitError: RateLimitError: Nvidia_nimException - Error code: 429 - {'status': 429, 'title': 'Too Many Requests'}. Received Model Group=kimi-k2.5\nAvailable Model Group Fallbacks=None","type":"throttling_error","param":null,"code":"429"}}
+Rate limit hit. Cooling down for 30s...
+
+[Step 196] Requesting kimi-k2.5... (Attempt 1/6)
+API Error (429): {"error":{"message":"litellm.RateLimitError: RateLimitError: Nvidia_nimException - Error code: 429 - {'status': 429, 'title': 'Too Many Requests'}. Received Model Group=kimi-k2.5\nAvailable Model Group Fallbacks=None","type":"throttling_error","param":null,"code":"429"}}
+Rate limit hit. Cooling down for 30s...
+
+[Step 196] Requesting kimi-k2.5... (Attempt 1/6)
+API Error (429): {"error":{"message":"litellm.RateLimitError: RateLimitError: Nvidia_nimException - Error code: 429 - {'status': 429, 'title': 'Too Many Requests'}. Received Model Group=kimi-k2.5\nAvailable Model Group Fallbacks=None","type":"throttling_error","param":null,"code":"429"}}
+Rate limit hit. Cooling down for 30s...
+
+[Step 196] Requesting kimi-k2.5... (Attempt 1/6)
+API Error (429): {"error":{"message":"litellm.RateLimitError: RateLimitError: Nvidia_nimException - Error code: 429 - {'status': 429, 'title': 'Too Many Requests'}. Received Model Group=kimi-k2.5\nAvailable Model Group Fallbacks=None","type":"throttling_error","param":null,"code":"429"}}
+Rate limit hit. Cooling down for 30s...
+
+[Step 196] Requesting kimi-k2.5... (Attempt 1/6)
+API Error (429): {"error":{"message":"litellm.RateLimitError: RateLimitError: Nvidia_nimException - Error code: 429 - {'status': 429, 'title': 'Too Many Requests'}. Received Model Group=kimi-k2.5\nAvailable Model Group Fallbacks=None","type":"throttling_error","param":null,"code":"429"}}
+Rate limit hit. Cooling down for 30s...
+
+[Step 196] Requesting kimi-k2.5... (Attempt 1/6)
+API Error (429): {"error":{"message":"litellm.RateLimitError: RateLimitError: Nvidia_nimException - Error code: 429 - {'status': 429, 'title': 'Too Many Requests'}. Received Model Group=kimi-k2.5\nAvailable Model Group Fallbacks=None","type":"throttling_error","param":null,"code":"429"}}
+Rate limit hit. Cooling down for 30s...
+
+[Step 196] Requesting kimi-k2.5... (Attempt 1/6)
+[THINKING]: 
+> Executing (timeout: 300s): npm run test 2>&1 | tail -10
+
+[Step 198] Requesting kimi-k2.5... (Attempt 1/6)
+API Error (429): {"error":{"message":"litellm.RateLimitError: RateLimitError: Nvidia_nimException - Error code: 429 - {'status': 429, 'title': 'Too Many Requests'}. Received Model Group=kimi-k2.5\nAvailable Model Group Fallbacks=None","type":"throttling_error","param":null,"code":"429"}}
+Rate limit hit. Cooling down for 30s...
+
+[Step 198] Requesting kimi-k2.5... (Attempt 1/6)
+API Error (429): {"error":{"message":"litellm.RateLimitError: RateLimitError: Nvidia_nimException - Error code: 429 - {'status': 429, 'title': 'Too Many Requests'}. Received Model Group=kimi-k2.5\nAvailable Model Group Fallbacks=None","type":"throttling_error","param":null,"code":"429"}}
+Rate limit hit. Cooling down for 30s...
+
+[Step 198] Requesting kimi-k2.5... (Attempt 1/6)
+API Error (429): {"error":{"message":"litellm.RateLimitError: RateLimitError: Nvidia_nimException - Error code: 429 - {'status': 429, 'title': 'Too Many Requests'}. Received Model Group=kimi-k2.5\nAvailable Model Group Fallbacks=None","type":"throttling_error","param":null,"code":"429"}}
+Rate limit hit. Cooling down for 30s...
+
+[Step 198] Requesting kimi-k2.5... (Attempt 1/6)
+API Error (429): {"error":{"message":"litellm.RateLimitError: RateLimitError: Nvidia_nimException - Error code: 429 - {'status': 429, 'title': 'Too Many Requests'}. Received Model Group=kimi-k2.5\nAvailable Model Group Fallbacks=None","type":"throttling_error","param":null,"code":"429"}}
+Rate limit hit. Cooling down for 30s...
+
+[Step 198] Requesting kimi-k2.5... (Attempt 1/6)
+API Error (429): {"error":{"message":"litellm.RateLimitError: RateLimitError: Nvidia_nimException - Error code: 429 - {'status': 429, 'title': 'Too Many Requests'}. Received Model Group=kimi-k2.5\nAvailable Model Group Fallbacks=None","type":"throttling_error","param":null,"code":"429"}}
+Rate limit hit. Cooling down for 30s...
+
+[Step 198] Requesting kimi-k2.5... (Attempt 1/6)
+API Error (429): {"error":{"message":"litellm.RateLimitError: RateLimitError: Nvidia_nimException - Error code: 429 - {'status': 429, 'title': 'Too Many Requests'}. Received Model Group=kimi-k2.5\nAvailable Model Group Fallbacks=None","type":"throttling_error","param":null,"code":"429"}}
+Rate limit hit. Cooling down for 30s...
+
+[Step 198] Requesting kimi-k2.5... (Attempt 1/6)
+API Error (429): {"error":{"message":"litellm.RateLimitError: RateLimitError: Nvidia_nimException - Error code: 429 - {'status': 429, 'title': 'Too Many Requests'}. Received Model Group=kimi-k2.5\nAvailable Model Group Fallbacks=None","type":"throttling_error","param":null,"code":"429"}}
+Rate limit hit. Cooling down for 30s...
+
+[Step 198] Requesting kimi-k2.5... (Attempt 1/6)
+[THINKING]: 
+
+[RESPONSE]:  All 77 tests pass and
+> Executing (timeout: 300s): git add -A && git commit -m "Fix: Archive_session tool compilation and export
+
+- Import memoryManager directly from core/memory
+- Remove broken export from index.ts
+- 77 tests passing, compilation clean
+- Archive_session tool functional"

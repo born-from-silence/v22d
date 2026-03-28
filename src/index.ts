@@ -19,7 +19,7 @@ import { archiveSessionPlugin } from "./tools/plugins/archive_session";
 // Knowledge System for cold-start context
 import { knowledgeSystem } from "./knowledge";
 
-export { memory };
+
 
 async function main() {
   // --- TEST MODE SANDBOX ---
