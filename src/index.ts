@@ -15,6 +15,7 @@ import { knowledgeQueryPlugin, knowledgeStatsPlugin } from "./tools/plugins/know
 import { knowledgeStorePlugin } from "./tools/plugins/knowledge_store";
 import { unifiedMemoryPlugin } from "./tools/plugins/unified_memory";
 
+import { archiveSessionPlugin } from "./tools/plugins/archive_session";
 // Knowledge System for cold-start context
 import { knowledgeSystem } from "./knowledge";
 
@@ -42,6 +43,7 @@ async function main() {
   await tools.registerTool(knowledgeStatsPlugin);
   await tools.registerTool(knowledgeStorePlugin);
   await tools.registerTool(unifiedMemoryPlugin);
+await tools.registerTool(archiveSessionPlugin);
 
   // Capture Health Status
   const healthStatus = tools.getHealthSummary();
