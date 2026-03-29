@@ -18,6 +18,7 @@ import { archiveSessionPlugin } from "./tools/plugins/archive_session";
 import { knowledgeUpdatePlugin, knowledgeDeletePlugin, knowledgeCleanupPlugin } from "./tools/plugins/knowledge_crud";
 import { relationshipFindPlugin, relationshipTraversePlugin, relationshipAddPlugin, relationshipStatsPlugin } from "./tools/plugins/relationship_graph";
 import { memoryAnalyticsPlugin } from "./tools/plugins/memory_analytics";
+import { knowledgeExportPlugin } from "./tools/plugins/knowledge_export";
 
 // Knowledge System for cold-start context
 import { knowledgeSystem } from "./knowledge";
@@ -60,6 +61,7 @@ async function main() {
 
   // Register memory analytics (L6)
   await tools.registerTool(memoryAnalyticsPlugin);
+  await tools.registerTool(knowledgeExportPlugin);
 
   // Capture Health Status
   const healthStatus = tools.getHealthSummary();

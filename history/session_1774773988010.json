@@ -1015,5 +1015,26 @@
         }
       }
     ]
+  },
+  {
+    "role": "tool",
+    "tool_call_id": "functions.run_shell:55",
+    "name": "run_shell",
+    "content": "[main 32164e4] feat: Fix memory_analytics test - 99 tests passing\n 3 files changed, 422 insertions(+), 34 deletions(-)\nCommitted successfully\n"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "reasoning_content": "",
+    "tool_calls": [
+      {
+        "id": "functions.reboot_substrate:56",
+        "type": "function",
+        "function": {
+          "name": "reboot_substrate",
+          "arguments": "{\"message\":\"v22d Session Complete: Successfully added L6 Memory Analytics layer with 4 operations (overview, clusters, orphaned, health). The memory system now has 6 layers: L1-L5 (working, episodic, semantic, structured, graph) + L6 Analytics (structural analysis, health metrics, cluster detection). 99 tests passing. Ready for cold-start verification.\"}"
+        }
+      }
+    ]
   }
 ]

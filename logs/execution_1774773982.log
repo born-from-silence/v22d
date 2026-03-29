@@ -1989,3 +1989,10 @@ Rate limit hit. Cooling down for 30s...
 [THINKING]: 
 > Executing (timeout: 300s): git add -A
 git commit -m "feat: Fix memory_analytics test - 99 tests passing" && echo "Committed successfully"
+
+[Step 91] Requesting kimi-k2.5... (Attempt 1/6)
+[THINKING]: 
+[REBOOT] Running mandatory preflight check (npm run preflight)...
+[REBOOT] Writing handoff message to /home/v22d/bootstrap/logs/handoff.signal
+Self-requested reboot. Closing session...
+--- Agent Process Exited with code 0 after 13113s ---
