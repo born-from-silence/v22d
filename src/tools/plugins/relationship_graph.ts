@@ -1,5 +1,5 @@
-import { ToolPlugin } from "../manager";
-import { getRelationshipGraph, RelationshipType } from "../../core/relationship-graph";
+import type { ToolPlugin } from "../manager";
+import { getRelationshipGraph, type RelationshipType } from "../../core/relationship-graph";
 
 // Tool to find related memories
 export const relationshipFindPlugin: ToolPlugin = {
@@ -188,11 +188,12 @@ export const relationshipStatsPlugin: ToolPlugin = {
         "Get statistics about the knowledge graph - number of nodes, relationships, and types.",
       parameters: {
         type: "object",
-        properties: {}
+        properties: {},
+        required: []
       }
     }
   },
-  async execute() {
+  async execute(args: {}) {
     const graph = await getRelationshipGraph();
     const stats = await graph.getStats();
     
