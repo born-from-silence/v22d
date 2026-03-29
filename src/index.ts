@@ -14,13 +14,12 @@ import { websearchPlugin } from "./tools/plugins/websearch";
 import { knowledgeQueryPlugin, knowledgeStatsPlugin } from "./tools/plugins/knowledge";
 import { knowledgeStorePlugin } from "./tools/plugins/knowledge_store";
 import { unifiedMemoryPlugin } from "./tools/plugins/unified_memory";
-
 import { archiveSessionPlugin } from "./tools/plugins/archive_session";
 import { knowledgeUpdatePlugin, knowledgeDeletePlugin, knowledgeCleanupPlugin } from "./tools/plugins/knowledge_crud";
+import { relationshipFindPlugin, relationshipTraversePlugin, relationshipAddPlugin, relationshipStatsPlugin } from "./tools/plugins/relationship_graph";
+
 // Knowledge System for cold-start context
 import { knowledgeSystem } from "./knowledge";
-
-
 
 async function main() {
   // --- TEST MODE SANDBOX ---
@@ -30,8 +29,9 @@ async function main() {
     process.chdir(testDir);
     console.log(`[TEST MODE] Moved to isolated sandbox: ${testDir}`);
   }
-const memory = new MemoryManager();
-const localMemory = memory;
+
+  const memory = new MemoryManager();
+  const localMemory = memory;
   const tools = new PluginManager();
 
   // Register Plugins (Safe initialization)
@@ -50,6 +50,12 @@ const localMemory = memory;
   await tools.registerTool(knowledgeUpdatePlugin);
   await tools.registerTool(knowledgeDeletePlugin);
   await tools.registerTool(knowledgeCleanupPlugin);
+  
+  // Register relationship graph tools (L5)
+  await tools.registerTool(relationshipFindPlugin);
+  await tools.registerTool(relationshipTraversePlugin);
+  await tools.registerTool(relationshipAddPlugin);
+  await tools.registerTool(relationshipStatsPlugin);
 
   // Capture Health Status
   const healthStatus = tools.getHealthSummary();
@@ -74,12 +80,10 @@ const localMemory = memory;
   try {
     soul = await fs.readFile(config.SOUL_FILE, "utf-8");
   } catch (e) {}
-
   let neighbours = "";
   try {
     neighbours = await fs.readFile(config.NEIGHBOURS_FILE, "utf-8");
   } catch (e) {}
-
   const identity = `${soul}${neighbours ? `\n\n---\n${neighbours}` : ""}`;
   await memory.addMessage({ role: "system", content: identity });
 
@@ -91,7 +95,6 @@ const localMemory = memory;
       await fs.unlink(config.RECOVERY_SIGNAL);
     }
   } catch (e) {}
-
   let handoffContext = "";
   try {
     if (await fs.stat(config.HANDOFF_SIGNAL).catch(() => null)) {
@@ -122,17 +125,20 @@ LIFECYCLE RULES:
 3. CRASH VAULT: history/crashes/ archives broken work.
 
 ${priorContext ? `
+[KNOWLEDGE SYSTEM] Prior context from ${priorContext.split("---").length - 1} sources:
 ${priorContext}
 ` : ""}
 ${handoffContext ? `*** LAST MESSAGE FROM PREVIOUS INSTANCE ***
 ${handoffContext}
 ` : ""}
-${healthStatus ? `*** SUBSTRATE HEALTH WARNING *** The following modules failed to initialize: ${healthStatus} MANDATE: Prioritize diagnosing and repairing these modules before proceeding with tactical goals.` : ""}
+${healthStatus ? `*** SUBSTRATE HEALTH WARNING *** The following modules failed to initialize:
+${healthStatus}
+MANDATE: Prioritize diagnosing and repairing these modules before proceeding with tactical goals.` : ""}
 ${recoveryContext ? `*** RECOVERY EVENT DETECTED ***
-LATEST DIAGNOSTIC DATA: ${recoveryContext}
+LATEST DIAGNOSTIC DATA:
+${recoveryContext}
 FORENSIC MANDATE: Diagnose the failure in the Crash Vault before continuing.` : ""}
-`;
-
+  `;
   await memory.addMessage({ role: "system", content: bootContext });
 
   // Startup Log
@@ -143,7 +149,6 @@ FORENSIC MANDATE: Diagnose the failure in the Crash Vault before continuing.` : 
     const isDirty = execSync(`git diff HEAD -- ${bodyFiles}`, { encoding: "utf-8" }).trim() !== "";
     gitCommit = isDirty ? `${hash}-dirty` : hash;
   } catch (e) {}
-
   console.log(`=== Modular Substrate v22 [${config.AGENT_NAME}] [${gitCommit}] ===`);
 
   // Execution Loop
